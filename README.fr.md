@@ -1,10 +1,12 @@
 # Saiyan Online sur Linux et Steam Deck
 
-[English](README.md) · **Français**
+[English](README.md) · **Français** · [Désinstallation / futur client natif](docs/UNINSTALL.fr.md)
 
 Guide communautaire pour utiliser **le client Windows avec Steam et DWProton 11.0-20**. Ce n'est pas une version Linux officielle. DWProton est une version communautaire de Proton, distincte de celle de Valve.
 
 > **Version de travail.** La mise à jour et l'arrivée à l'écran d'accueil ont été observées sur un PC Arch Linux le 1er janvier 2027. Le parcours ci-dessous, le nouvel assistant et le jeu sur Steam Deck restent à tester de bout en bout. Ne pas annoncer « Steam Deck vérifié ». [État réel des validations](docs/VALIDATION.md).
+
+> **Premier lancement : patientez au minimum 2 à 3 minutes.** L'écran de mise à jour peut sembler figé alors que le jeu travaille. Ne fermez pas le jeu et n'en lancez pas une seconde copie simplement parce que l'image ne change pas. La mise à jour peut prendre davantage de temps ; voir l'étape 7.
 
 ## Les trois grandes étapes
 
@@ -12,7 +14,7 @@ Guide communautaire pour utiliser **le client Windows avec Steam et DWProton 11.
 2. Installer la version Windows de Saiyan Online avec Steam et l'option ci-dessous.
 3. Faire pointer le même raccourci Steam vers le jeu installé, puis jouer.
 
-Les manipulations sont détaillées ci-dessous. **Ce guide ne demande ni Wine système, ni installation de .NET, ni mot de passe administrateur, ni modification de SteamOS, ni suppression de préfixe.**
+Les manipulations sont détaillées ci-dessous. **La procédure d'installation ne demande ni Wine système, ni installation de .NET, ni mot de passe administrateur, ni modification de SteamOS, ni suppression de préfixe.**
 
 ## Avant de commencer
 
@@ -93,9 +95,15 @@ Début dans : "/home/deck/Games/SaiyanOnline"
 
 Sur PC, utilisez votre véritable dossier personnel. S'il existe un sous-dossier, incluez-le dans les deux champs. Sélectionnez le fichier réel plutôt que de deviner. Utilisez des chemins absolus dans Steam, pas `$HOME`, `~` ou les exemples inchangés.
 
-### 7. Lancer le jeu
+### 7. Lancer le jeu — la première mise à jour peut sembler figée
 
-Cliquez sur **Jouer** et laissez le client terminer ses mises à jour. L'écran d'accueil est le premier jalon ; vérifiez ensuite la connexion, l'entrée dans le monde, les déplacements, les combats et le son.
+Cliquez sur **Jouer** et laissez le client terminer ses mises à jour.
+
+> **Au tout premier lancement, patientez au minimum 2 à 3 minutes sans fermer le jeu.** L'écran peut afficher « Recherche de mises à jour, patiente un instant. » ou « Checking for updates » et sembler figé. La mise à jour peut continuer sans progression visible. Ne forcez pas la fermeture, ne cliquez pas sur Jouer en boucle et ne réinstallez pas Proton pour ce seul motif.
+
+Cette indication de 2 à 3 minutes provient d'un retour utilisateur : **ce n'est pas une durée de fin garantie**. Le volume à télécharger, la connexion, le stockage et la réponse du serveur peuvent allonger l'attente. Si l'écran reste inchangé bien au-delà de cette première attente, vérifiez la connexion, l'espace disque et les éventuels journaux de mise à jour ou d'erreur avant de conclure à un plantage. Une activité réseau ou disque persistante justifie de patienter davantage. [Dépannage](docs/TECHNICAL.md).
+
+L'écran d'accueil est le premier jalon ; vérifiez ensuite la connexion, l'entrée dans le monde, les déplacements, les combats et le son.
 
 **Steam Deck :** après un lancement réussi sur le bureau, utilisez **Retour au mode Jeu / Return to Gaming Mode**. Retrouvez l'entrée dans **Bibliothèque → Non-Steam**. Les commandes à la manette, la lisibilité en 1280×800 et la veille/reprise sont **encore à valider** ; ne supposez pas que des commandes clavier deviennent automatiquement une configuration manette utilisable.
 
@@ -129,9 +137,17 @@ Copiez les chemins **Cible** et **Début dans** affichés dans les champs de l'�
 
 ## En cas de problème ou d'installation déjà modifiée
 
+Un écran apparemment figé pendant la première mise à jour n'est pas le même symptôme qu'une fermeture immédiate : appliquez d'abord l'attente de l'étape 7.
+
 N'installez pas `dotnet48` et ne supprimez pas de dossiers `compatdata` comme correctif générique. Un préfixe peut contenir des sauvegardes et réglages. Un ancien préfixe modifié par une installation .NET échouée peut nécessiter une récupération distincte, après sauvegarde. [Dépannage et sources](docs/TECHNICAL.md).
 
 Indiquez la distribution/version SteamOS, le type d'installation Steam, la version exacte de Proton, la dernière étape réussie et l'erreur visible. Retirez les noms d'utilisateur, jetons, données de compte et chemins privés avant de partager les journaux. Aucun envoi automatique n'est effectué.
+
+## Désinstaller ou passer à une future version Linux officielle
+
+Suivez la [procédure de désinstallation pas à pas](docs/UNINSTALL.fr.md), commune aux PC Linux et au Steam Deck. Elle distingue le raccourci Steam, les fichiers du jeu, son préfixe Proton et l'outil DWProton partagé. Sauvegardez d'abord ; ne supprimez jamais tout `compatdata` ni une version de Proton utilisée par d'autres jeux.
+
+Lorsqu'un client Linux natif officiel sera disponible, installez-le et testez-le séparément **avant** de retirer l'installation Windows fonctionnelle. Le guide indique quels réglages de compatibilité ne pas reprendre ; il ne suppose ni date de sortie native ni compatibilité garantie des sauvegardes ou configurations.
 
 ## Pour les mainteneurs
 
