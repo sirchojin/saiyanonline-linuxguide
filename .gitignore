@@ -1,0 +1,13 @@
+# Local diagnostics and downloaded binaries must not be published.
+*.log
+*.nettrace
+*.dmp
+*.exe
+*.dll
+*.tar.gz
+*.tar.xz
+*.zip
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
