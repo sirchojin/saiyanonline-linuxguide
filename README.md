@@ -1,10 +1,12 @@
 # Saiyan Online on Linux & Steam Deck
 
-**English** · [Français](README.fr.md)
+**English** · [Français](README.fr.md) · [Uninstall / switch to a future native client](docs/UNINSTALL.md)
 
 Community setup guide for the **Windows client through Steam and DWProton 11.0-20**. This is not an official Linux release, and DWProton is a community Proton build, not Valve's official build.
 
 > **Development draft.** Updating the game and reaching its title screen were observed on one Arch Linux PC on 2027-01-01. The instructions below, the new helper and Steam Deck gameplay still need end-to-end testing. Do not describe this as “Steam Deck verified”. [What has actually been tested](docs/VALIDATION.md).
+
+> **First launch: allow at least 2–3 minutes.** The update screen can look frozen while the game is updating. Do not close it or launch another copy just because the picture is not changing. Updates can take longer; see step 7.
 
 ## The three stages
 
@@ -12,7 +14,7 @@ Community setup guide for the **Windows client through Steam and DWProton 11.0-2
 2. Install the Windows version of Saiyan Online through Steam with the launch option below.
 3. Point the same Steam shortcut at the installed game and play.
 
-The detailed steps follow. **No system Wine installation, .NET installation, administrator password, SteamOS modification or prefix deletion is part of this guide.**
+The detailed steps follow. **No system Wine installation, .NET installation, administrator password, SteamOS modification or prefix deletion is part of the installation procedure.**
 
 ## Before you begin
 
@@ -93,9 +95,15 @@ Start In: "/home/deck/Games/SaiyanOnline"
 
 On PC, use your real Home directory. If there is a subfolder, include it in both fields. Select the actual file instead of guessing. Use absolute paths in Steam, not `$HOME`, `~` or the examples unchanged.
 
-### 7. Start the game
+### 7. Start the game — the first update can look frozen
 
-Click **Play** and allow the client to finish its own updates. Reaching the title screen is the first milestone; then test login, entering the world, movement, combat and sound.
+Click **Play** and allow the client to finish its own updates.
+
+> **On the very first launch, wait at least 2–3 minutes without closing the game.** It may display “Recherche de mises à jour, patiente un instant.” or “Checking for updates” on a seemingly frozen screen. The updater can still be working without a visible progress change. Do not force-close it, repeatedly click Play or reinstall Proton just for this reason.
+
+The 2–3 minute waiting guidance comes from a community report, **not a guaranteed completion time**. Download size, connection speed, storage and server response can make it take longer. If it remains unchanged well beyond that initial wait, check the connection, free disk space and any update/error logs before concluding that it crashed. Continued network or disk activity is a reason to allow more time. [Troubleshooting](docs/TECHNICAL.md).
+
+Reaching the title screen is the first milestone; then test login, entering the world, movement, combat and sound.
 
 **Steam Deck:** after a successful desktop launch, use **Return to Gaming Mode** on the desktop. Find the entry in **Library → Non-Steam**. Controller layout, readability at 1280×800 and suspend/resume are **not yet validated**; do not assume keyboard controls automatically become a usable controller layout.
 
@@ -129,9 +137,17 @@ Copy the displayed **Target** and **Start In** paths into step 6. If several can
 
 ## Problems or existing failed installations
 
+An apparently frozen first-update screen is not the same symptom as an immediate exit: follow the waiting guidance in step 7 first.
+
 Do not install `dotnet48` or delete `compatdata` folders as a generic fix. A prefix can contain saves and settings. Existing prefixes modified by unsuccessful .NET installations may need a separate, backed-up recovery procedure. [Troubleshooting and sources](docs/TECHNICAL.md).
 
 Report your distribution/SteamOS version, Steam packaging, exact Proton version, last successful step and visible error. Remove usernames, tokens, account details and private paths before sharing logs. Nothing is uploaded automatically.
+
+## Uninstalling or moving to a future official Linux release
+
+Use the [step-by-step uninstall guide](docs/UNINSTALL.md) for Linux PCs and Steam Deck. It separates the Steam shortcut, game files, this game's Proton prefix and the shared DWProton tool. Back up first; never delete all of `compatdata` or remove a Proton build used by other games.
+
+When an official native Linux client becomes available, install and test it separately **before** removing the working Windows installation. The guide explains which compatibility settings to leave behind; it does not assume a native release date or guaranteed save/configuration compatibility.
 
 ## For maintainers
 
